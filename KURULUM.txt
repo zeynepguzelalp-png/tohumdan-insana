@@ -35,7 +35,8 @@ kitap.html            Risale okuma sayfasi (13 kitap)
 ders.html             Ders ile Risale metninin yan yana acildigi sayfa
 ders_ve_kitap.html    23. Soz dersi icin ozel sayfa
 kitaplar/             Kitaplarin sayfalari
-kitap/, metin/, risale/, sayfalar/   Ders sayfalarinin kullandigi veriler
+kitap/, risale/, sayfalar/   Ders sayfalarinin kullandigi veriler
+panoyu_ac.bat, sunucu.py   Bilgisayarda denemek icin (siteye koymak gerekmez)
 veri/                 Konular, ayet baglari, arama ve sure mealleri
 sahne*.jpg            Acilis sahnesinin resimleri
 
