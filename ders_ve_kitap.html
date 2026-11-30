@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kabuğunu Çatlat Sessizce Yüksel · Ders ve Kitap</title>
@@ -47,19 +46,9 @@
   .kitap figure{position:relative;margin:0 0 14px;background:#fff;box-shadow:0 1px 6px rgba(2,8,23,.12)}
   .kitap figure:last-child{margin-bottom:0}
   .kitap img{display:block;width:100%;height:auto}
-  .kitap figcaption{display:block;text-align:center;font-size:12px;font-weight:600;color:var(--soluk);padding:5px 0 7px;border-top:1px solid #ece7da;background:#fff}
-  .kitap .sy{position:relative}
-  .kitap figure{overflow:hidden}
-  .kitap figure img{transition:opacity .5s}
-  .kitap.odak figure:not(.aktif) img{opacity:.4}
-  .tamami{margin:8px 2px 0;font-size:13px;line-height:1.5;color:var(--soluk)}
-  .isik{position:absolute;left:1.2%;right:1.2%;top:0;height:0;border:2.5px solid #e0a21c;border-radius:10px;background:rgba(252,185,0,.09);
-    box-shadow:0 0 0 9999px rgba(246,244,236,.66),0 0 0 6px rgba(252,185,0,.16),0 10px 28px rgba(224,162,28,.35);opacity:0;pointer-events:none;
-    transition:top .6s ease,height .6s ease,opacity .4s}
-  .isik.acik{opacity:1;animation:nefes 3s ease-in-out infinite}
-  @keyframes nefes{50%{box-shadow:0 0 0 9999px rgba(246,244,236,.66),0 0 0 10px rgba(252,185,0,.10),0 10px 34px rgba(224,162,28,.5)}}
-  .isik::before{content:attr(data-ad);position:absolute;left:10px;top:-27px;white-space:nowrap;background:#fcb900;color:#1a1405;font:700 12px/1 Montserrat,"Segoe UI",sans-serif;padding:6px 11px;border-radius:200px;box-shadow:0 3px 10px rgba(0,0,0,.18)}
-  .isik.alt::before{top:auto;bottom:-27px}
+  .kitap figcaption{position:absolute;right:8px;top:6px;font-size:12px;font-weight:600;color:var(--soluk);background:rgba(255,255,255,.85);padding:1px 8px;border-radius:200px}
+  .isik{position:absolute;left:1.5%;right:1.5%;top:0;height:0;background:rgba(252,185,0,.28);border-left:5px solid var(--sari);border-radius:4px;mix-blend-mode:multiply;opacity:0;transition:top .6s ease,height .6s ease,opacity .4s}
+  .isik.acik{opacity:1}
 
   .duraklar{max-width:1200px;margin:0 auto;padding:18px 20px 40px}
   .duraklar h3{margin:22px 0 10px;font-size:15px;font-weight:700;letter-spacing:.04em;color:var(--lacivert)}
@@ -81,6 +70,7 @@
   }
   @media (prefers-reduced-motion:reduce){.kitap{scroll-behavior:auto}.isik{transition:none}}
 </style>
+<style>@media (max-width:860px){:root{color-scheme:light dark}}</style>
 </head>
 <body>
 <header class="ust"><div>
@@ -114,7 +104,6 @@
       <label class="takip"><input type="checkbox" id="takip" checked> Dersi takip et</label>
     </div>
     <div class="kitap" id="kitap" tabindex="0" aria-label="Risale sayfaları"></div>
-    <p class="tamami">Yirmi Üçüncü Söz'ün tamamı burada (s. 311–331). Kaydırarak dilediğiniz yeri okuyabilirsiniz; "Dersi takip et" açıkken sayfa hocanın okuduğu yere kendiliğinden gider.</p>
   </section>
 </main>
 
@@ -127,13 +116,13 @@
 <p class="alt">Ders: Hayalhanem · Metin: Sözler, Yirmi Üçüncü Söz, İkinci Mebhas, İkinci Nükte</p>
 
 <script>
-const V={"video": "6eH6t76Fha8", "sure": 6090, "okuma": [{"t": 3315, "z": "55:15", "s": 321, "y": [21.44, 43.94], "ad": "İnsanın iki yüzü", "ozet": "İnsanın iki yüzü var. Dünyaya bakan yüzüyle küçük, zayıf ve çabuk geçen bir varlıktır."}, {"t": 3558, "z": "59:18", "s": 321, "y": [43.25, 60.26], "ad": "Kulluğa bakan yüz", "ozet": "Kulluğa bakan yüzüyle insan çok geniştir. İçine konan sonsuz acizlik ve fakirlik, onu sonsuz kudrete ve zenginliğe ayna yapar."}, {"t": 3870, "z": "1:04:30", "s": 321, "y": [59.56, 95.81], "ad": "Çekirdek", "ozet": "İnsan bir çekirdeğe benzer. Çekirdek toprak altında ya çürür ya da emre uyup meyveli koca bir ağaç olur."}, {"t": 4089, "z": "1:08:09", "s": 321, "y": [92.39999999999999, 98.53], "ad": "Emanet edilen cihazlar", "ozet": "İnsana da kıymetli cihazlar ve programlar emanet edilmiştir."}, {"t": 4286, "z": "1:11:26", "s": 322, "y": [-0.25, 16.36], "ad": "Çürüyen çekirdek", "ozet": "İnsan o cihazları nefsin heveslerine harcarsa, bozulan çekirdek gibi dar bir yerde çürür gider."}, {"t": 4331, "z": "1:12:11", "s": 322, "y": [15.659999999999998, 34.92], "ad": "Ağaç olan çekirdek", "ozet": "O çekirdeği İslamiyet suyu ve iman ışığıyla kulluk toprağında büyütürse, ebedi bir ağacın çekirdeği ve kainat ağacının meyvesi olur."}, {"t": 4807, "z": "1:20:07", "s": 322, "y": [34.230000000000004, 56.14], "ad": "Gerçek ilerleme", "ozet": "Gerçek ilerleme kalbin, ruhun ve aklın ebedi hayata dönüp kendi kulluk vazifesini yapmasıdır. Her zevki tatmaya çalışmak ilerleme değil, düşüştür."}, {"t": 5115, "z": "1:25:15", "s": 322, "y": [55.45, 80.01], "ad": "Birinci saray", "ozet": "Kapısı şenlikli ama içi bomboş bir saray. Efendi kapıya inmiş, vazifeler sahipsiz kalmış."}, {"t": 5766, "z": "1:36:06", "s": 322, "y": [79.30999999999999, 98.57000000000001], "ad": "İkinci saray", "ozet": "Kapısı sönük ama içi şenlikli bir saray. Herkes kendi vazifesinin başında."}, {"t": 5888, "z": "1:38:08", "s": 323, "y": [-0.25, 26.279999999999998], "ad": "İkinci saray", "ozet": "En üstte efendi yüksek vazifeleriyle meşgul. Şehrin her yanında bu iki çeşit saray var."}, {"t": 5995, "z": "1:39:55", "s": 323, "y": [25.580000000000002, 52.12], "ad": "Temsilin açıklaması", "ozet": "Şehir toplum hayatı, her saray bir insan, saray halkı insanın duyguları. Kapıcı ve it, nefis ve heva."}], "bolumler": [{"t": 0, "z": "0:00", "ad": "Giriş"}, {"t": 147, "z": "2:27", "ad": "Gaflet Nedir?"}, {"t": 231, "z": "3:51", "ad": "Gafletin Çeşitleri"}, {"t": 830, "z": "13:50", "ad": "Hep Aklımızda Olan Sorular"}, {"t": 1635, "z": "27:15", "ad": "Su - Start Tuşu"}, {"t": 2045, "z": "34:05", "ad": "Kabuğunu Yırtma"}, {"t": 2705, "z": "45:05", "ad": "Uyanmayan Tohum Manevi Lezzeti Alamaz"}, {"t": 3315, "z": "55:15", "ad": "Risale-i Nur Bölümü"}, {"t": 3415, "z": "56:55", "ad": "Kibir ve Enaniyet"}, {"t": 3625, "z": "1:00:25", "ad": "Çekirdek Metaforu"}, {"t": 4104, "z": "1:08:24", "ad": "Çiftçi ve Tohum"}, {"t": 4424, "z": "1:13:44", "ad": "Terakki Nedir"}, {"t": 4865, "z": "1:21:05", "ad": "İnsana Takılan Cihazlar"}, {"t": 5051, "z": "1:24:11", "ad": "Toplumda Gelişim Zannedilen Konular"}, {"t": 5130, "z": "1:25:30", "ad": "Saray Örneği"}], "sayfalar": [{"no": 311, "oran": 1.1465}, {"no": 312, "oran": 1.2203}, {"no": 313, "oran": 1.2203}, {"no": 314, "oran": 1.2491}, {"no": 315, "oran": 1.1845}, {"no": 316, "oran": 1.3172}, {"no": 317, "oran": 1.2561}, {"no": 318, "oran": 1.3183}, {"no": 319, "oran": 1.0427}, {"no": 320, "oran": 1.2849}, {"no": 321, "oran": 1.2191}, {"no": 322, "oran": 1.2503}, {"no": 323, "oran": 1.2837}, {"no": 324, "oran": 1.1845}, {"no": 325, "oran": 1.3495}, {"no": 326, "oran": 1.1176}, {"no": 327, "oran": 1.286}, {"no": 328, "oran": 1.2526}, {"no": 329, "oran": 1.1845}, {"no": 330, "oran": 1.1834}, {"no": 331, "oran": 1.0946}]};
+const V={"video": "6eH6t76Fha8", "sure": 6090, "okuma": [{"t": 3315, "z": "55:15", "s": 321, "y": [21.44, 43.94], "ad": "İnsanın iki yüzü", "ozet": "İnsanın iki yüzü var. Dünyaya bakan yüzüyle küçük, zayıf ve çabuk geçen bir varlıktır."}, {"t": 3558, "z": "59:18", "s": 321, "y": [43.25, 60.26], "ad": "Kulluğa bakan yüz", "ozet": "Kulluğa bakan yüzüyle insan çok geniştir. İçine konan sonsuz acizlik ve fakirlik, onu sonsuz kudrete ve zenginliğe ayna yapar."}, {"t": 3870, "z": "1:04:30", "s": 321, "y": [59.56, 95.81], "ad": "Çekirdek", "ozet": "İnsan bir çekirdeğe benzer. Çekirdek toprak altında ya çürür ya da emre uyup meyveli koca bir ağaç olur."}, {"t": 4089, "z": "1:08:09", "s": 321, "y": [92.39999999999999, 98.53], "ad": "Emanet edilen cihazlar", "ozet": "İnsana da kıymetli cihazlar ve programlar emanet edilmiştir."}, {"t": 4286, "z": "1:11:26", "s": 322, "y": [-0.25, 16.36], "ad": "Çürüyen çekirdek", "ozet": "İnsan o cihazları nefsin heveslerine harcarsa, bozulan çekirdek gibi dar bir yerde çürür gider."}, {"t": 4331, "z": "1:12:11", "s": 322, "y": [15.659999999999998, 34.92], "ad": "Ağaç olan çekirdek", "ozet": "O çekirdeği İslamiyet suyu ve iman ışığıyla kulluk toprağında büyütürse, ebedi bir ağacın çekirdeği ve kainat ağacının meyvesi olur."}, {"t": 4807, "z": "1:20:07", "s": 322, "y": [34.230000000000004, 56.14], "ad": "Gerçek ilerleme", "ozet": "Gerçek ilerleme kalbin, ruhun ve aklın ebedi hayata dönüp kendi kulluk vazifesini yapmasıdır. Her zevki tatmaya çalışmak ilerleme değil, düşüştür."}, {"t": 5115, "z": "1:25:15", "s": 322, "y": [55.45, 80.01], "ad": "Birinci saray", "ozet": "Kapısı şenlikli ama içi bomboş bir saray. Efendi kapıya inmiş, vazifeler sahipsiz kalmış."}, {"t": 5766, "z": "1:36:06", "s": 322, "y": [79.30999999999999, 98.57000000000001], "ad": "İkinci saray", "ozet": "Kapısı sönük ama içi şenlikli bir saray. Herkes kendi vazifesinin başında."}, {"t": 5888, "z": "1:38:08", "s": 323, "y": [-0.25, 26.279999999999998], "ad": "İkinci saray", "ozet": "En üstte efendi yüksek vazifeleriyle meşgul. Şehrin her yanında bu iki çeşit saray var."}, {"t": 5995, "z": "1:39:55", "s": 323, "y": [25.580000000000002, 52.12], "ad": "Temsilin açıklaması", "ozet": "Şehir toplum hayatı, her saray bir insan, saray halkı insanın duyguları. Kapıcı ve it, nefis ve heva."}], "bolumler": [{"t": 0, "z": "0:00", "ad": "Giriş"}, {"t": 147, "z": "2:27", "ad": "Gaflet Nedir?"}, {"t": 231, "z": "3:51", "ad": "Gafletin Çeşitleri"}, {"t": 830, "z": "13:50", "ad": "Hep Aklımızda Olan Sorular"}, {"t": 1635, "z": "27:15", "ad": "Su - Start Tuşu"}, {"t": 2045, "z": "34:05", "ad": "Kabuğunu Yırtma"}, {"t": 2705, "z": "45:05", "ad": "Uyanmayan Tohum Manevi Lezzeti Alamaz"}, {"t": 3315, "z": "55:15", "ad": "Risale-i Nur Bölümü"}, {"t": 3415, "z": "56:55", "ad": "Kibir ve Enaniyet"}, {"t": 3625, "z": "1:00:25", "ad": "Çekirdek Metaforu"}, {"t": 4104, "z": "1:08:24", "ad": "Çiftçi ve Tohum"}, {"t": 4424, "z": "1:13:44", "ad": "Terakki Nedir"}, {"t": 4865, "z": "1:21:05", "ad": "İnsana Takılan Cihazlar"}, {"t": 5051, "z": "1:24:11", "ad": "Toplumda Gelişim Zannedilen Konular"}, {"t": 5130, "z": "1:25:30", "ad": "Saray Örneği"}], "sayfalar": [{"no": 321, "oran": 1.2191}, {"no": 322, "oran": 1.2503}, {"no": 323, "oran": 1.2837}]};
 const $=(s)=>document.querySelector(s);
 const kitap=$('#kitap'), takip=$('#takip');
 const sayfaEl={};
 V.sayfalar.forEach((s)=>{
   const f=document.createElement('figure');
-  f.innerHTML=`<div class="sy"><img src="sayfalar/s${s.no}.jpg" alt="Sözler, sayfa ${s.no}" loading="eager"><div class="isik"></div></div><figcaption>s. ${s.no}</figcaption>`;
+  f.innerHTML=`<img src="sayfalar/s${s.no}.jpg" alt="Sözler, sayfa ${s.no}" loading="eager"><figcaption>s. ${s.no}</figcaption><div class="isik"></div>`;
   kitap.appendChild(f); sayfaEl[s.no]=f;
 });
 function hapKur(kap,liste){
@@ -154,7 +143,7 @@ function goster(t){
   if(oi===sonOkuma)return; sonOkuma=oi;
   V.okuma.forEach((d,i)=>d.el.classList.toggle('etkin',i===oi));
   Object.values(sayfaEl).forEach((f)=>f.querySelector('.isik').classList.remove('acik'));
-  if(oi<0){ kitap.classList.remove('odak');
+  if(oi<0){
     $('#suanAd').textContent='Derse hazırlık';
     $('#suanOzet').textContent="Hoca önce konuyu kendi örnekleriyle anlatıyor. Risale metnini okumaya 55:15'te başlıyor.";
     $('#okumayaGit').hidden=false; $('#sayfaNo').textContent='Sözler, s. '+V.okuma[0].s;
@@ -162,8 +151,7 @@ function goster(t){
     return;
   }
   const o=V.okuma[oi], f=sayfaEl[o.s], isik=f.querySelector('.isik');
-  const y0=Math.max(0.3,o.y[0]-0.4), y1=Math.min(99.7,o.y[1]+0.2);
-  isik.style.top=y0+'%'; isik.style.height=(y1-y0)+'%'; isik.dataset.ad=o.z+' · '+o.ad; isik.classList.toggle('alt',y0<4); isik.classList.add('acik'); Object.values(sayfaEl).forEach((g)=>g.classList.toggle('aktif',g===f)); kitap.classList.add('odak');
+  isik.style.top=o.y[0]+'%'; isik.style.height=(o.y[1]-o.y[0])+'%'; isik.classList.add('acik');
   $('#suanAd').textContent=o.ad; $('#suanOzet').textContent=o.ozet; $('#okumayaGit').hidden=true;
   $('#sayfaNo').textContent='Sözler, s. '+o.s;
   if(takip.checked)kaydir(f,o);
