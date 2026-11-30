@@ -1,0 +1,1 @@
+window.__sure({"no":112,"ad":"İhlas","bes":"بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ","ayet":[["قُلْ هُوَ اللَّهُ أَحَدٌ","De ki: O Allah bir tektir"],["اللَّهُ الصَّمَدُ","Allah her şeyden müstağni ve her şey O'na muhtaçtır"],["لَمْ يَلِدْ وَلَمْ يُولَدْ","O doğurmamış ve doğmamıştır"],["وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ","Hiçbir şey O'na denk değildir"]]});

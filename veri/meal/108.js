@@ -1,0 +1,1 @@
+window.__sure({"no":108,"ad":"Kevser","bes":"بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ","ayet":[["إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ","Doğrusu sana pek çok nimet vermişizdir"],["فَصَلِّ لِرَبِّكَ وَانْحَرْ","Öyleyse Rabbin için namaz kıl, kurban kes"],["إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ","Doğrusu adı sanı ortadan kalkacak olan, sana kin tutan kimsedir"]]});
