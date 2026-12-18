@@ -246,7 +246,8 @@ function basla(){
   ilkParca=sonParca=i;
   parcaYukle(i,(p)=>{$('#metin').innerHTML=parcaHtml(p);$('#oncekiDug').hidden=i===0;
     const w=prm.get('w'); const el=w?document.getElementById('w'+w):document.querySelector(`.sy[data-no="${hedef}"]`);
-    if(el)setTimeout(()=>{el.scrollIntoView({block:w?'center':'start'}); if(w)el.classList.add('su');},30);
+    /* Tek seferlik kaydirma, sonradan yuklenen resimlerle hedefi ekran disinda birakiyordu; isaret() yeniden hizalar. */
+    if(el)setTimeout(()=>isaret(el),30);
     gozlem();});
   $('#oncekiDug').onclick=()=>{const j=ilkParca-1;parcaYukle(j,(p)=>{const m=$('#metin'),h0=m.scrollHeight;m.insertAdjacentHTML('afterbegin',parcaHtml(p));scrollBy(0,m.scrollHeight-h0);ilkParca=j;$('#oncekiDug').hidden=j===0;});};
 }
@@ -275,7 +276,9 @@ addEventListener('keydown',(e)=>{if(e.key==='Escape'){pop.hidden=true;$('#ic').h
 let ortaZ=[];const ortaDur=()=>{ortaZ.forEach(clearTimeout);ortaZ=[];};['wheel','touchstart','keydown','mousedown'].forEach((o)=>addEventListener(o,ortaDur,{passive:true}));
 // Arapca resimler sonradan yuklenip sayfayi kaydirdigi icin hedefi birkac kez yeniden ortala; kullanici dokununca birak
 function isaret(el){document.querySelectorAll('.w.su').forEach((x)=>x.classList.remove('su'));const w=el.classList.contains('w');if(w)el.classList.add('su');ortaDur();
-  const git=()=>{const r=el.getBoundingClientRect();if(w?(r.top<innerHeight*0.25||r.top>innerHeight*0.7):Math.abs(r.top-70)>40)el.scrollIntoView({block:w?'center':'start'});};git();ortaZ=[250,700,1400,2400,3800].map((ms)=>setTimeout(git,ms));}
+  const git=()=>{const r=el.getBoundingClientRect();if(w?(r.top<innerHeight*0.25||r.top>innerHeight*0.7):Math.abs(r.top-70)>40)el.scrollIntoView({block:w?'center':'start',behavior:'instant'});};git();ortaZ=[250,700,1400,2400,3800,5500,8000].map((ms)=>setTimeout(git,ms));
+  /* Arapca ibare resimleri gec yuklenince sayfa uzar, hedef ekrandan kayar: zamanlayicilar surdukce her resim yuklenisinde yeniden hizala. */
+  if(!isaret.dinle){isaret.dinle=true;document.addEventListener('load',(e)=>{if(ortaZ.length&&e.target&&e.target.tagName==='IMG'){const h=document.querySelector('.w.su');if(h){const r=h.getBoundingClientRect();if(r.top<innerHeight*0.25||r.top>innerHeight*0.7)h.scrollIntoView({block:'center',behavior:'instant'});}}},true);}}
 function yereGit(s,g){const el=document.getElementById('w'+g);if(el){isaret(el);return;}
   const i=Math.min(KB.n-1,Math.floor((s-1)/KB.parca));yuklu=new Set();bekleyen={};ilkParca=sonParca=i;
   parcaYukle(i,(p)=>{$('#metin').innerHTML=parcaHtml(p);$('#oncekiDug').hidden=i===0;const e2=document.getElementById('w'+g)||document.querySelector(`.sy[data-no="${s}"]`);if(e2)setTimeout(()=>isaret(e2),40);});}
