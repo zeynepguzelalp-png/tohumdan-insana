@@ -7,6 +7,11 @@ ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAIN={'sozler':'Sözler','mektubat':'Mektubat','lemalar':"Lem'alar",'sualar':'Şualar','mesnevi':'Mesnevi-i Nuriye','asa':'Asa-yı Musa','isarat':"İşarat-ül İ'caz"}
 # The site never shows the author's name, and court papers are not reading passages.
 DROP=re.compile(r'Bediüzzaman|Bedîüzzaman|Said|Saîd|Üstad|Üstâd|mahkeme|müddei|savcı|iddianame|hapis|polis|zabıta|vali|jandarma|gazete|hükûmet|hükümet|Cumhuriyet|parti|müdafaa',re.I)
+# Only the books' own text. Printed pages outside these ranges hold index
+# pages, lectures and letters by others, court defences and prison letters
+# (Manus, 19 Dec 2026: for "para" a line from the lecture printed at the end
+# of Sözler came up, about the qualities of a commentator).
+PAGES={'sozler':[(5,745)],'mektubat':[(1,519)],'lemalar':[(1,458)],'sualar':[(5,277),(597,684)],'mesnevi':[(1,239)],'asa':[(1,238)],'isarat':[(1,219)]}
 os.makedirs(f'{ROOT}/veri/rehber',exist_ok=True)
 for kod,ad in MAIN.items():
     out=[];tot=0
@@ -15,6 +20,7 @@ for kod,ad in MAIN.items():
         t=open(f,encoding='utf8').read(); j=json.loads(t[t.index('(')+1:t.rindex(')')])
         for pg in j['sayfalar']:
             if not isinstance(pg.get('bs'),int): continue
+            if not any(lo<=pg['bs']<=hi for lo,hi in PAGES[kod]): continue
             for b in pg['b']:
                 if b[0]!='p': continue
                 rs=[r for r in b[1] if isinstance(r,list)]
