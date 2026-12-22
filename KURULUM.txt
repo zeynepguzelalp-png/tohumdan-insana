@@ -1,0 +1,66 @@
+TOHUMDAN INSANA - KURULUM NOTU
+==============================
+
+Bu klasor, Hayalhanem derslerini Risale-i Nur metnine ve Kur'an-i Kerim'e
+baglayan panodur. Kendi basina calisan bir web sayfasidir:
+veritabani, yonetim paneli ya da ozel sunucu yazilimi gerektirmez.
+
+
+1) SITEYE KOYMAK
+----------------
+- Klasorun tamamini, icindeki dosya ve alt klasor adlarini degistirmeden,
+  sitenizin sunucusuna kopyalayin. Ornek adres:
+      https://hayalhanem.com/tohumdan-insana/
+- Acilis sayfasi index.html dosyasidir.
+- Sitenizin menusune bu adrese giden bir baglanti koymaniz yeterlidir.
+  Isterseniz bir sayfanin icine gomulu (iframe) olarak da gosterebilirsiniz.
+- Klasor yaklasik 160 MB'tir. Buyuk kismi Risale sayfalarindaki
+  Arapca ibarelerin resimleridir; sayfalar ihtiyac oldukca yuklenir,
+  ziyaretci hepsini birden indirmez.
+- Sunucunun adresi https olmalidir; dersler YouTube oynaticisiyla
+  sayfanin icinde acilir.
+
+
+2) BILGISAYARDA DENEMEK
+-----------------------
+- Windows'ta panoyu_ac.bat dosyasina cift tiklayin. Pano tarayicida acilir.
+  (Bilgisayarda Python kurulu olmalidir.)
+- Isiniz bitince acilan siyah pencereyi kapatin.
+
+
+3) KLASORDE NE VAR
+------------------
+index.html            Acilis sayfasi: agac, kitaplar, Kur'an, Siyer, Sahabeler
+kitap.html            Risale okuma sayfasi (13 kitap)
+ders.html             Ders ile Risale metninin yan yana acildigi sayfa
+ders_ve_kitap.html    23. Soz dersi icin ozel sayfa
+kitaplar/             Kitaplarin sayfalari
+kitap/, risale/, sayfalar/   Ders sayfalarinin kullandigi veriler
+panoyu_ac.bat, sunucu.py   Bilgisayarda denemek icin (siteye koymak gerekmez)
+veri/                 Konular, ayet baglari, arama ve sure mealleri
+sahne*.jpg            Acilis sahnesinin resimleri
+
+
+4) ICERIK
+---------
+- Panoda yalnizca bir bagi olan dersler yer alir: Risale'den okunan,
+  bir sureyi ya da ayeti isleyen, Siyer ve Sahabe dersleri.
+- Risale baglari derslerin altyazilarindan cikarilmis ve Risale metniyle
+  karsilastirilarak dogrulanmistir. Ayet baglari Diyanet mealiyle
+  karsilastirilarak dogrulanmistir.
+- Videolar kopyalanmamistir; butun dersler Hayalhanem'in YouTube
+  kanalindaki kendi videolarina gider.
+
+
+5) YENI DERS EKLEMEK
+--------------------
+Kanala yeni ders yuklendikce panonun veri dosyalari yenilenir.
+Yenilenen dosyalar size gonderilir; sunucuda ayni adli dosyalarin
+ustune yazmaniz yeterlidir:
+    index.html
+    veri/ klasorundeki dosyalar
+    kitaplar/ klasorunde adi kitap adiyla biten dosyalar
+    (sozler.js, mektubat.js, lemalar.js gibi)
+
+
+Hazirlayan: Zeynep Guzelalp

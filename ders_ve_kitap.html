@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kabuğunu Çatlat Sessizce Yüksel · Ders ve Kitap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--lacivert:#020817;--yazi:#3c414c;--soluk:#7b8190;--sari:#fcb900;--sari2:#ffba2e;--cizgi:#e7e9ee;--zemin:#fff;--acik:#f6f7f9}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:Montserrat,"Segoe UI",system-ui,sans-serif;color:var(--yazi);background:var(--zemin);line-height:1.6;font-size:16px}
+  [hidden]{display:none!important}
+  button{font:inherit;cursor:pointer}
+  button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--sari);outline-offset:2px}
+
+  .ust{background:var(--lacivert);color:#fff;padding:26px 20px 24px}
+  .ust>div{max-width:1200px;margin:0 auto}
+  .geriAgac{display:inline-block;margin-bottom:12px;color:#fff;font-weight:600;font-size:14px;text-decoration:none;border:1px solid rgba(255,255,255,.35);border-radius:200px;padding:6px 14px}
+  .geriAgac:hover{border-color:var(--sari)}
+  .ust small{display:block;color:var(--sari);font-weight:600;letter-spacing:.06em;font-size:13px;margin-bottom:6px}
+  .ust h1{margin:0;font-size:clamp(22px,3.4vw,34px);font-weight:700;line-height:1.2;text-wrap:balance}
+  .ust p{margin:8px 0 0;color:#bac5df;font-size:15px}
+
+  .ikili{max-width:1200px;margin:0 auto;padding:24px 20px 8px;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:28px;align-items:start}
+  .video{position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}
+  .video iframe,#oynatici{position:absolute;inset:0;width:100%;height:100%;border:0}
+  #videoYok{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;padding:20px;text-align:center;background:var(--lacivert);color:#dfe5f4;font-size:15px}
+  #videoYok[hidden]{display:none}
+  #videoYok b{color:#fff;font-size:17px}
+  a.dugme,button.dugme{display:inline-block;background:var(--sari);color:#fff;font-weight:600;border:0;border-radius:200px;padding:11px 22px;text-decoration:none}
+  a.dugme:hover,button.dugme:hover{background:var(--sari2)}
+
+  .suan{margin-top:18px;border:1px solid var(--cizgi);border-left:6px solid var(--sari);border-radius:12px;padding:16px 20px;background:var(--acik)}
+  .suan .etk{font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--soluk)}
+  .suan h2{margin:2px 0 6px;font-size:24px;line-height:1.25;color:var(--lacivert)}
+  .suan p{margin:0;font-size:17px}
+  .suan button{margin-top:14px}
+
+  .kitapUst{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;font-size:14px;color:var(--soluk)}
+  .kitapUst b{color:var(--lacivert)}
+  .takip{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--yazi);cursor:pointer}
+  .takip input{width:20px;height:20px;accent-color:var(--sari)}
+  .kitap{position:relative;height:clamp(440px,72vh,780px);overflow-y:auto;border:1px solid var(--cizgi);border-radius:14px;background:#fbfaf6;padding:10px;scroll-behavior:smooth}
+  .kitap figure{position:relative;margin:0 0 14px;background:#fff;box-shadow:0 1px 6px rgba(2,8,23,.12)}
+  .kitap figure:last-child{margin-bottom:0}
+  .kitap img{display:block;width:100%;height:auto}
+  .kitap figcaption{position:absolute;right:8px;top:6px;font-size:12px;font-weight:600;color:var(--soluk);background:rgba(255,255,255,.85);padding:1px 8px;border-radius:200px}
+  .isik{position:absolute;left:1.5%;right:1.5%;top:0;height:0;background:rgba(252,185,0,.28);border-left:5px solid var(--sari);border-radius:4px;mix-blend-mode:multiply;opacity:0;transition:top .6s ease,height .6s ease,opacity .4s}
+  .isik.acik{opacity:1}
+
+  .duraklar{max-width:1200px;margin:0 auto;padding:18px 20px 40px}
+  .duraklar h3{margin:22px 0 10px;font-size:15px;font-weight:700;letter-spacing:.04em;color:var(--lacivert)}
+  .hap{display:flex;flex-wrap:wrap;gap:8px}
+  .hap button{display:flex;align-items:center;gap:9px;background:#fff;border:1.5px solid var(--cizgi);border-radius:200px;padding:8px 16px 8px 9px;color:var(--yazi);font-weight:500;text-align:left}
+  .hap button i{font-style:normal;font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums;background:var(--acik);color:var(--soluk);border-radius:200px;padding:3px 9px}
+  .hap button:hover{border-color:var(--sari)}
+  .hap button.etkin{background:var(--sari);border-color:var(--sari);color:#fff;font-weight:600}
+  .hap button.etkin i{background:rgba(255,255,255,.28);color:#fff}
+  .alt{max-width:1200px;margin:0 auto;padding:0 20px 36px;color:var(--soluk);font-size:13.5px}
+
+  @media (max-width:860px){
+    .ikili{grid-template-columns:1fr;gap:16px;padding-top:0}
+    .sol{display:contents}
+    .video{position:sticky;top:0;z-index:5;border-radius:0;margin:0 -20px}
+    .suan{margin-top:0}
+    .suan{padding:12px 16px}.suan h2{font-size:19px;margin-bottom:2px}.suan p{font-size:15px;line-height:1.45}.suan .etk{display:none}
+    .kitap{height:62vh}
+  }
+  @media (prefers-reduced-motion:reduce){.kitap{scroll-behavior:auto}.isik{transition:none}}
+</style>
+<style>@media (max-width:860px){:root{color-scheme:light dark}}</style>
+</head>
+<body>
+<header class="ust"><div>
+  <a class="geriAgac" href="index.html">← Ağaca dön</a>
+  <small>Risale Dersleri · Sözler · Yirmi Üçüncü Söz</small>
+  <h1>Kabuğunu Çatlat Sessizce Yüksel</h1>
+  <p>İkinci Mebhas · İkinci Nükte · Tohum</p>
+</div></header>
+
+<main class="ikili">
+  <section class="sol">
+    <div class="video">
+      <div id="oynatici"></div>
+      <div id="videoYok" hidden>
+        <b>Ders burada oynatılamadı</b>
+        <span>Klasördeki <b>panoyu_ac</b> dosyasına çift tıklayıp sayfayı oradan açın. İnternet bağlantısı gerekir.</span>
+        <a class="dugme" id="ytBag" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=6eH6t76Fha8">Dersi YouTube'da aç</a>
+      </div>
+    </div>
+    <div class="suan" aria-live="polite">
+      <span class="etk" id="suanEtk">Şu an</span>
+      <h2 id="suanAd">Derse hazırlık</h2>
+      <p id="suanOzet">Hoca önce konuyu kendi örnekleriyle anlatıyor. Risale metnini okumaya 55:15'te başlıyor.</p>
+      <button class="dugme" id="okumayaGit" type="button">Risale okumasına git</button>
+    </div>
+  </section>
+
+  <section class="sag">
+    <div class="kitapUst">
+      <span>Risale'den · <b id="sayfaNo">Sözler, s. 321</b></span>
+      <label class="takip"><input type="checkbox" id="takip" checked> Dersi takip et</label>
+    </div>
+    <div class="kitap" id="kitap" tabindex="0" aria-label="Risale sayfaları"></div>
+  </section>
+</main>
+
+<section class="duraklar">
+  <h3>Risale'de okunan yerler</h3>
+  <div class="hap" id="okumaHap"></div>
+  <h3>Dersin bölümleri</h3>
+  <div class="hap" id="bolumHap"></div>
+</section>
+<p class="alt">Ders: Hayalhanem · Metin: Sözler, Yirmi Üçüncü Söz, İkinci Mebhas, İkinci Nükte</p>
+
+<script>
+const V={"video": "6eH6t76Fha8", "sure": 6090, "okuma": [{"t": 3315, "z": "55:15", "s": 321, "y": [21.44, 43.94], "ad": "İnsanın iki yüzü", "ozet": "İnsanın iki yüzü var. Dünyaya bakan yüzüyle küçük, zayıf ve çabuk geçen bir varlıktır."}, {"t": 3558, "z": "59:18", "s": 321, "y": [43.25, 60.26], "ad": "Kulluğa bakan yüz", "ozet": "Kulluğa bakan yüzüyle insan çok geniştir. İçine konan sonsuz acizlik ve fakirlik, onu sonsuz kudrete ve zenginliğe ayna yapar."}, {"t": 3870, "z": "1:04:30", "s": 321, "y": [59.56, 95.81], "ad": "Çekirdek", "ozet": "İnsan bir çekirdeğe benzer. Çekirdek toprak altında ya çürür ya da emre uyup meyveli koca bir ağaç olur."}, {"t": 4089, "z": "1:08:09", "s": 321, "y": [92.39999999999999, 98.53], "ad": "Emanet edilen cihazlar", "ozet": "İnsana da kıymetli cihazlar ve programlar emanet edilmiştir."}, {"t": 4286, "z": "1:11:26", "s": 322, "y": [-0.25, 16.36], "ad": "Çürüyen çekirdek", "ozet": "İnsan o cihazları nefsin heveslerine harcarsa, bozulan çekirdek gibi dar bir yerde çürür gider."}, {"t": 4331, "z": "1:12:11", "s": 322, "y": [15.659999999999998, 34.92], "ad": "Ağaç olan çekirdek", "ozet": "O çekirdeği İslamiyet suyu ve iman ışığıyla kulluk toprağında büyütürse, ebedi bir ağacın çekirdeği ve kainat ağacının meyvesi olur."}, {"t": 4807, "z": "1:20:07", "s": 322, "y": [34.230000000000004, 56.14], "ad": "Gerçek ilerleme", "ozet": "Gerçek ilerleme kalbin, ruhun ve aklın ebedi hayata dönüp kendi kulluk vazifesini yapmasıdır. Her zevki tatmaya çalışmak ilerleme değil, düşüştür."}, {"t": 5115, "z": "1:25:15", "s": 322, "y": [55.45, 80.01], "ad": "Birinci saray", "ozet": "Kapısı şenlikli ama içi bomboş bir saray. Efendi kapıya inmiş, vazifeler sahipsiz kalmış."}, {"t": 5766, "z": "1:36:06", "s": 322, "y": [79.30999999999999, 98.57000000000001], "ad": "İkinci saray", "ozet": "Kapısı sönük ama içi şenlikli bir saray. Herkes kendi vazifesinin başında."}, {"t": 5888, "z": "1:38:08", "s": 323, "y": [-0.25, 26.279999999999998], "ad": "İkinci saray", "ozet": "En üstte efendi yüksek vazifeleriyle meşgul. Şehrin her yanında bu iki çeşit saray var."}, {"t": 5995, "z": "1:39:55", "s": 323, "y": [25.580000000000002, 52.12], "ad": "Temsilin açıklaması", "ozet": "Şehir toplum hayatı, her saray bir insan, saray halkı insanın duyguları. Kapıcı ve it, nefis ve heva."}], "bolumler": [{"t": 0, "z": "0:00", "ad": "Giriş"}, {"t": 147, "z": "2:27", "ad": "Gaflet Nedir?"}, {"t": 231, "z": "3:51", "ad": "Gafletin Çeşitleri"}, {"t": 830, "z": "13:50", "ad": "Hep Aklımızda Olan Sorular"}, {"t": 1635, "z": "27:15", "ad": "Su - Start Tuşu"}, {"t": 2045, "z": "34:05", "ad": "Kabuğunu Yırtma"}, {"t": 2705, "z": "45:05", "ad": "Uyanmayan Tohum Manevi Lezzeti Alamaz"}, {"t": 3315, "z": "55:15", "ad": "Risale-i Nur Bölümü"}, {"t": 3415, "z": "56:55", "ad": "Kibir ve Enaniyet"}, {"t": 3625, "z": "1:00:25", "ad": "Çekirdek Metaforu"}, {"t": 4104, "z": "1:08:24", "ad": "Çiftçi ve Tohum"}, {"t": 4424, "z": "1:13:44", "ad": "Terakki Nedir"}, {"t": 4865, "z": "1:21:05", "ad": "İnsana Takılan Cihazlar"}, {"t": 5051, "z": "1:24:11", "ad": "Toplumda Gelişim Zannedilen Konular"}, {"t": 5130, "z": "1:25:30", "ad": "Saray Örneği"}], "sayfalar": [{"no": 321, "oran": 1.2191}, {"no": 322, "oran": 1.2503}, {"no": 323, "oran": 1.2837}]};
+const $=(s)=>document.querySelector(s);
+const kitap=$('#kitap'), takip=$('#takip');
+const sayfaEl={};
+V.sayfalar.forEach((s)=>{
+  const f=document.createElement('figure');
+  f.innerHTML=`<img src="sayfalar/s${s.no}.jpg" alt="Sözler, sayfa ${s.no}" loading="eager"><figcaption>s. ${s.no}</figcaption><div class="isik"></div>`;
+  kitap.appendChild(f); sayfaEl[s.no]=f;
+});
+function hapKur(kap,liste){
+  liste.forEach((d,i)=>{
+    const b=document.createElement('button'); b.type='button';
+    b.innerHTML=`<i>${d.z}</i><span>${d.ad}</span>`;
+    b.addEventListener('click',()=>git(d.t));
+    kap.appendChild(b); d.el=b;
+  });
+}
+hapKur($('#okumaHap'),V.okuma); hapKur($('#bolumHap'),V.bolumler);
+
+let oynatici=null, hazir=false, sonOkuma=-2, sonBolum=-2, elleKaydirma=false;
+function sonIndeks(liste,t){let k=-1;for(let i=0;i<liste.length;i++){if(liste[i].t<=t+0.3)k=i;else break;}return k;}
+function goster(t){
+  const oi=sonIndeks(V.okuma,t), bi=sonIndeks(V.bolumler,t);
+  if(bi!==sonBolum){V.bolumler.forEach((d,i)=>d.el.classList.toggle('etkin',i===bi));sonBolum=bi;}
+  if(oi===sonOkuma)return; sonOkuma=oi;
+  V.okuma.forEach((d,i)=>d.el.classList.toggle('etkin',i===oi));
+  Object.values(sayfaEl).forEach((f)=>f.querySelector('.isik').classList.remove('acik'));
+  if(oi<0){
+    $('#suanAd').textContent='Derse hazırlık';
+    $('#suanOzet').textContent="Hoca önce konuyu kendi örnekleriyle anlatıyor. Risale metnini okumaya 55:15'te başlıyor.";
+    $('#okumayaGit').hidden=false; $('#sayfaNo').textContent='Sözler, s. '+V.okuma[0].s;
+    if(takip.checked)kitap.scrollTop=0;
+    return;
+  }
+  const o=V.okuma[oi], f=sayfaEl[o.s], isik=f.querySelector('.isik');
+  isik.style.top=o.y[0]+'%'; isik.style.height=(o.y[1]-o.y[0])+'%'; isik.classList.add('acik');
+  $('#suanAd').textContent=o.ad; $('#suanOzet').textContent=o.ozet; $('#okumayaGit').hidden=true;
+  $('#sayfaNo').textContent='Sözler, s. '+o.s;
+  if(takip.checked)kaydir(f,o);
+}
+function kaydir(f,o){
+  const h=f.offsetHeight, ust=f.offsetTop+h*o.y[0]/100, boy=h*(o.y[1]-o.y[0])/100;
+  const hedef=boy>kitap.clientHeight*0.8?ust-10:ust-Math.min(70,kitap.clientHeight*0.12);
+  elleKaydirma=false; kitap.scrollTo({top:Math.max(0,hedef)});
+}
+function git(t){
+  takip.checked=true;
+  if(hazir){oynatici.seekTo(t,true);oynatici.playVideo();}
+  $('#ytBag').href='https://www.youtube.com/watch?v=6eH6t76Fha8&t='+Math.floor(t)+'s';
+  sonOkuma=-2; goster(t);
+}
+$('#okumayaGit').addEventListener('click',()=>git(V.okuma[0].t));
+['wheel','touchmove'].forEach((e)=>kitap.addEventListener(e,()=>{takip.checked=false;},{passive:true}));
+takip.addEventListener('change',()=>{if(takip.checked){sonOkuma=-2;goster(hazir?oynatici.getCurrentTime():0);}});
+addEventListener('resize',()=>{if(takip.checked){const k=sonOkuma;sonOkuma=-2;goster(k<0?0:V.okuma[k].t);}});
+
+window.onYouTubeIframeAPIReady=function(){
+  oynatici=new YT.Player('oynatici',{videoId:V.video,playerVars:{rel:0,playsinline:1,modestbranding:1},
+    events:{onReady:()=>{hazir=true;setInterval(()=>{try{goster(oynatici.getCurrentTime()||0);}catch(e){}},500);},
+            onError:()=>{$('#videoYok').hidden=false;}}});
+};
+const s=document.createElement('script'); s.src='https://www.youtube.com/iframe_api';
+s.onerror=()=>{$('#videoYok').hidden=false;}; document.head.appendChild(s);
+setTimeout(()=>{if(!hazir&&!window.YT)$('#videoYok').hidden=false;},6000);
+goster(0);
+window.__git=(t)=>{sonOkuma=-2;goster(t);};
+</script>
+</body>
+</html>
